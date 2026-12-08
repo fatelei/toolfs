@@ -77,8 +77,16 @@ See the complete runnable example in [examples/go-agent/main.go](examples/go-age
 
 ```bash
 go build -o bin/go-agent ./examples/go-agent
-./bin/go-agent          # runs a self-contained agent discovery & invocation demo
-./bin/go-agent --serve  # keeps .toolfs-example/ mounted for interactive testing
+
+# Real LLM Agent loop (only `bash` is in context; zero CRM tool schemas in prompt!)
+OPENAI_API_KEY=sk-... ./bin/go-agent --prompt "Look up user u_42 and calculate their total order amount."
+# Also works with any OpenAI-compatible endpoint via OPENAI_BASE_URL and OPENAI_MODEL
+
+# Offline simulation (no API key needed)
+./bin/go-agent
+
+# Or keep .toolfs-example/ mounted for interactive testing
+./bin/go-agent --serve
 ```
 
 Import `toolfs/pkg/toolfs` directly. Call `toolfs.MaybeRunShim()` on the first line of `main()` so your own Agent binary acts as both the embedded daemon and the symlink shim — **no separate `bin/toolfs` binary required**:
