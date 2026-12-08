@@ -73,6 +73,14 @@ echo '{"message":"hello toolfs","count":3}' | .toolfs/demo/echo | jq .message
 
 ### 1. Go (Embedded Single-Binary SDK)
 
+See the complete runnable example in [examples/go-agent/main.go](examples/go-agent/main.go):
+
+```bash
+go build -o bin/go-agent ./examples/go-agent
+./bin/go-agent          # runs a self-contained agent discovery & invocation demo
+./bin/go-agent --serve  # keeps .toolfs-example/ mounted for interactive testing
+```
+
 Import `toolfs/pkg/toolfs` directly. Call `toolfs.MaybeRunShim()` on the first line of `main()` so your own Agent binary acts as both the embedded daemon and the symlink shim — **no separate `bin/toolfs` binary required**:
 
 ```go
