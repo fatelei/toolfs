@@ -1,0 +1,104 @@
+{
+  "namespaces": [
+    {
+      "name": "demo",
+      "description": "Built-in demo tools for testing toolfs",
+      "tools": [
+        {
+          "name": "echo",
+          "description": "Echo back the received arguments as pretty JSON",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Message to echo back"
+              },
+              "count": {
+                "type": "integer",
+                "description": "Optional repeat count metadata",
+                "default": 1
+              }
+            },
+            "required": ["message"]
+          },
+          "backend": {
+            "type": "builtin",
+            "handler": "echo"
+          }
+        },
+        {
+          "name": "calc",
+          "description": "Perform basic arithmetic (add, sub, mul, div)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "description": "Operation: add, sub, mul, div"
+              },
+              "a": {
+                "type": "number",
+                "description": "First operand"
+              },
+              "b": {
+                "type": "number",
+                "description": "Second operand"
+              }
+            },
+            "required": ["op", "a", "b"]
+          },
+          "backend": {
+            "type": "builtin",
+            "handler": "calc"
+          }
+        },
+        {
+          "name": "now",
+          "description": "Return the current timestamp",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "description": "Go time layout (defaults to RFC3339)"
+              }
+            }
+          },
+          "backend": {
+            "type": "builtin",
+            "handler": "now"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sys",
+      "description": "Local shell-backed tools",
+      "tools": [
+        {
+          "name": "wordcount",
+          "description": "Count lines, words, and bytes of a given text",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Text to count"
+              }
+            },
+            "required": ["text"]
+          },
+          "backend": {
+            "type": "exec",
+            "command": [
+              "sh",
+              "-c",
+              "printf '%s' '{{text}}' | wc | awk '{printf \"{\\\"lines\\\":%d,\\\"words\\\":%d,\\\"bytes\\\":%d}\\n\", $1, $2, $3}'"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
